@@ -18,8 +18,12 @@ if (process.env.NODE_ENV === 'production' || process.env.VERCEL) {
   app.set('trust proxy', 1);
 }
 
-// Security headers
-app.use(helmet());
+// Security headers (allow cross-origin API consumption from separate frontend domain)
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
 
 // CORS allowlist configuration
 const normalizeOrigin = (url) => url.trim().replace(/\/+$/, '');

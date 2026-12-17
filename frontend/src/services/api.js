@@ -20,16 +20,27 @@ const api = axios.create({
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    const message =
-      error.response?.data?.message ||
-      (error.code === 'ECONNABORTED'
-        ? 'Request timed out. Please try again.'
-        : 'Unable to communicate with the server.');
+    const status = error.response?.status;
+    let message = error.response?.data?.message;
+
+    if (!message) {
+      if (error.code === 'ECONNABORTED') {
+        message = 'Request timed out. Please try again.';
+      } else if (status === 405 || (status === 404 && typeof error.response?.data === 'string')) {
+        message = `API endpoint misconfigured (${API_BASE_URL}). Verify VITE_API_URL in Vercel and redeploy frontend.`;
+      } else if (status >= 500) {
+        message = `Backend server error (${status}). Check Vercel backend logs or MongoDB connection.`;
+      } else if (!error.response) {
+        message = `Unable to reach backend (${API_BASE_URL}). Check that backend is live and CLIENT_URL allows this origin.`;
+      } else {
+        message = `Request failed (${status || 'unknown'}). Please try again.`;
+      }
+    }
 
     return Promise.reject({
       ...error,
       friendlyMessage: message,
-      status: error.response?.status,
+      status,
       errors: error.response?.data?.errors || [],
     });
   }

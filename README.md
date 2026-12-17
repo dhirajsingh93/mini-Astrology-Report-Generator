@@ -34,7 +34,7 @@ AstroVerse enables registered users to:
 - **Password Hashing (`bcryptjs`)**
 - **Validation (`express-validator`)**
 - **Security & Rate Limiting (`helmet`, `cors`, `express-rate-limit`, `cookie-parser`)**
-- **Geocoding & Timezone Resolution (`axios` + OpenStreetMap Nominatim + `geo-tz`)**
+- **Geocoding & Timezone Resolution (`axios` + OpenStreetMap Nominatim + `tz-lookup`)**
 
 ### External APIs
 - **Free Astrology API**: `POST https://json.freeastrologyapi.com/planets`
@@ -63,7 +63,7 @@ assign/
 │   │   └── reportRoutes.js        # /api/reports/* protected routes
 │   ├── services/
 │   │   ├── astrologyService.js    # Free Astrology API client & response validator
-│   │   └── geocodingService.js    # OpenStreetMap Nominatim + geo-tz offset lookup
+│   │   └── geocodingService.js    # OpenStreetMap Nominatim + tz-lookup offset lookup
 │   ├── utils/
 │   │   └── generateToken.js       # JWT creation and HTTP-only cookie helpers
 │   ├── .env.example               # Backend environment variable template

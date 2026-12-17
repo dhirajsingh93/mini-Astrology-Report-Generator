@@ -1,5 +1,5 @@
 const axios = require('axios');
-const { find: findTimezone } = require('geo-tz');
+const tzlookup = require('tz-lookup');
 
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
 
@@ -48,8 +48,7 @@ const getUtcOffsetHours = (ianaZone, dateStr, timeStr = '12:00') => {
  */
 const resolveTimezoneFromCoords = (latitude, longitude, dateStr, timeStr) => {
   try {
-    const zones = findTimezone(latitude, longitude);
-    const timezoneName = Array.isArray(zones) && zones.length > 0 ? zones[0] : '';
+    const timezoneName = tzlookup(latitude, longitude) || '';
     const offsetHours = timezoneName ? getUtcOffsetHours(timezoneName, dateStr, timeStr) : null;
 
     return {
