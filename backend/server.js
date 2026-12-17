@@ -27,7 +27,7 @@ app.use(
 
 // CORS allowlist configuration
 const normalizeOrigin = (url) => url.trim().replace(/\/+$/, '');
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+const allowedOrigins = (process.env.CLIENT_URL || 'https://miniastrologerapp.vercel.app/login')
   .split(',')
   .map(normalizeOrigin)
   .filter(Boolean);
